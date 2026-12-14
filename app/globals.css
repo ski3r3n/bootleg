@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-luckiest: var(--font-luckiest-guy);
+  --font-lilita: var(--font-lilita-one);
+  --font-alfa: var(--font-alfa-slab-one);
+  --font-pixel: var(--font-pixelify-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  /* Logo-style letter: the span's own text is invisible and only sizes the box.
+     ::before = dark outline + glow (painted first)
+     ::after  = gradient fill clipped to the glyph (painted on top) */
+  .logo-letter {
+    position: relative;
+    display: inline-block;
+    color: transparent;
   }
-}
+  .logo-letter::before,
+  .logo-letter::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+  }
+  .logo-letter::before {
+    color: var(--outline, #1c0a00);
+    -webkit-text-stroke: var(--stroke, 0.09em) var(--outline, #1c0a00);
+    filter: drop-shadow(0 0 0.25em var(--glow, transparent));
+  }
+  .logo-letter::after {
+    color: transparent;
+    background-image: var(--grad);
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Gradients sampled from the BTLG logo (light top highlight → deep base) */
+  .grad-orange {
+    --grad: linear-gradient(180deg, #fff6a8 0%, #ffd23a 30%, #ff9a1a 65%, #e2550b 100%);
+    --glow: var(--color-orange-400);
+  }
+  .grad-red {
+    --grad: linear-gradient(180deg, #fffc4a 0%, #ff9a1a 35%, #e5260f 70%, #a8120a 100%);
+    --glow: var(--color-red-400);
+  }
+  .grad-pink {
+    --grad: linear-gradient(180deg, #ffd1f2 0%, #ff5fd2 30%, #e81aa8 65%, #9c0b78 100%);
+    --glow: var(--color-pink-400);
+    --outline: #3a0230;
+  }
+  .grad-metal {
+    --grad: linear-gradient(180deg, #5e5e5e 0%, #f4f4f4 30%, #7c7c7c 50%, #3c3c3c 70%, #a5a5a5 100%);
+    --glow: var(--color-gray-400);
+    --outline: #121212;
+  }
 }
